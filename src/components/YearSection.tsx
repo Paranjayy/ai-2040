@@ -7,11 +7,15 @@ interface YearSectionProps {
   block: YearBlock;
 }
 
+function slugify(s: string) {
+  return s.toLowerCase().replace(/\s+/g, "-");
+}
+
 export function YearSection({ block }: YearSectionProps) {
   return (
     <section
       className={styles.year}
-      id={`y-${block.year.toLowerCase().replace(/\s+/g, "-")}`}
+      id={`y-${slugify(block.year)}`}
     >
       {block.year && (
         <span className={styles.yearLabel}>{block.year}</span>
@@ -20,11 +24,18 @@ export function YearSection({ block }: YearSectionProps) {
 
       {block.paragraphs.map((p, i) => {
         if (typeof p === "string") {
-          // Heuristic: short lines starting with "Step " or "Principle " are dividers
           const isStep =
             p.length < 80 &&
             (p.startsWith("Step ") || p.startsWith("Principle "));
           if (isStep) {
+            // "Principle 1: Buy Time" — render the label larger
+            if (p.startsWith("Principle ")) {
+              return (
+                <h3 key={i} className={styles.principle}>
+                  {p}
+                </h3>
+              );
+            }
             return (
               <h3 key={i} className={styles.divider}>
                 {p}
