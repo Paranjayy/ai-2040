@@ -1,6 +1,8 @@
 .chooser {
-  margin: var(--s-10) 0 var(--s-12);
-  padding: var(--s-6) 0;
+  margin: var(--s-12) 0 var(--s-16);
+  padding: var(--s-8) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .heading {
@@ -9,39 +11,35 @@
   font-weight: 600;
   color: var(--color-fg-muted);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--s-6);
+  letter-spacing: 0.12em;
+  margin-bottom: var(--s-8);
   text-align: center;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--s-3);
-  max-width: 56rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-4);
+  max-width: 52rem;
   margin: 0 auto;
   font-family: var(--font-sans);
-}
-
-.row {
-  display: contents;
 }
 
 /* Top row: 3 boxes (questions) connected to bottom row */
 .qbox {
   position: relative;
   background: var(--color-bg);
-  border: 1.5px solid var(--color-fg);
-  border-radius: var(--radius);
-  padding: var(--s-4) var(--s-3);
+  border: 1px solid var(--color-fg);
+  border-radius: var(--radius-lg);
+  padding: var(--s-4) var(--s-5);
   font-size: var(--fs-sm);
-  line-height: 1.35;
+  line-height: 1.45;
   color: var(--color-fg);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-height: 4.5rem;
+  min-height: 5rem;
   font-family: var(--font-serif);
 }
 
@@ -53,7 +51,7 @@
 /* Connectors between top and bottom rows */
 .connector {
   position: relative;
-  height: 4rem;
+  height: 3.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -62,6 +60,7 @@
 .connector svg {
   width: 100%;
   height: 100%;
+  max-width: 2rem;
 }
 
 /* Bottom row: 5 PLAN boxes */
@@ -72,19 +71,20 @@
   align-items: center;
   justify-content: center;
   background: var(--color-bg);
-  border: 1.5px solid var(--color-fg);
-  border-radius: var(--radius);
-  padding: var(--s-3) var(--s-2);
+  border: 1px solid var(--color-fg);
+  border-radius: var(--radius-lg);
+  padding: var(--s-4) var(--s-3);
   text-decoration: none;
   color: var(--color-fg);
-  min-height: 5rem;
-  transition: background 120ms ease, transform 120ms ease;
+  min-height: 5.5rem;
+  transition: background 120ms ease, transform 120ms ease, box-shadow 120ms ease;
   text-align: center;
 }
 
 .planBox:hover {
   background: var(--color-bg-soft);
   transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 .planBox.current {
@@ -98,7 +98,6 @@
 }
 
 .planTag {
-  font-family: var(--font-sans);
   font-size: var(--fs-xs);
   font-weight: 600;
   text-transform: uppercase;
@@ -109,9 +108,8 @@
 }
 
 .planLetter {
-  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-3xl);
   letter-spacing: 0.02em;
   line-height: 1;
   color: inherit;
@@ -119,7 +117,6 @@
 }
 
 .planLabel {
-  font-family: var(--font-sans);
   font-size: var(--fs-xs);
   font-weight: 500;
   line-height: 1.2;
@@ -130,13 +127,22 @@
 .downArrow {
   display: flex;
   justify-content: center;
-  margin: var(--s-4) 0;
+  margin: var(--s-6) 0 var(--s-4);
   color: var(--color-fg-muted);
 }
 
 .downArrow svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.quote {
+  text-align: center;
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: var(--color-fg-muted);
+  margin: 0;
+  font-size: var(--fs-lg);
 }
 
 @media (max-width: 48rem) {

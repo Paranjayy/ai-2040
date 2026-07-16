@@ -1,5 +1,6 @@
 .wrap {
   margin: var(--s-8) 0 var(--s-12);
+  max-width: var(--measure);
 }
 
 .list {
@@ -20,7 +21,7 @@
   width: 100%;
   padding: var(--s-4) 0;
   font-family: var(--font-sans);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-base);
   font-weight: 500;
   color: var(--color-link);
   text-align: left;
@@ -41,7 +42,7 @@
 .chev {
   flex-shrink: 0;
   margin-left: var(--s-4);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-xl);
   font-weight: 300;
   width: 1.5rem;
   text-align: center;

@@ -1,16 +1,139 @@
-/* TimelineRail: sticky right-side vertical year list */
+/* TimelineRail: sticky right-side visual + navigation rail */
 
 .rail {
-  /* lives inside .rail from page.module.css, but we redeclare for self-containment */
+  position: sticky;
+  top: var(--s-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
+  color: var(--color-fg);
+}
+
+.yearBadge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-2) var(--s-4);
+  background: var(--color-bg-warm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.yearBadgeLabel {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-fg);
+}
+
+.visualCard {
+  background: var(--color-bg-warm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--s-4);
+  color: var(--color-fg);
+}
+
+.map {
+  width: 100%;
+  height: auto;
   color: var(--color-fg-muted);
 }
 
-.timelineNav {
+.mapDot {
+  fill: var(--color-red);
+}
+
+.visualMeta {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
   border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  padding: var(--s-2) 0;
+}
+
+.metaLine {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  margin-bottom: var(--s-3);
+}
+
+.metaDot {
+  width: 1.25rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-red);
+}
+
+.metaRow {
+  display: flex;
+  gap: var(--s-5);
+  margin-bottom: var(--s-4);
+}
+
+.metaGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.metaValue {
+  font-weight: 600;
+  font-size: var(--fs-base);
+  color: var(--color-fg);
+}
+
+.metaLabel {
+  font-size: var(--fs-xs);
+  color: var(--color-fg-soft);
+}
+
+.policyGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+
+.policyCell {
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-bg);
+}
+
+.policyCell.active {
+  background: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.policyCell.discussion {
+  background: var(--color-fg-muted);
+  border-color: var(--color-fg-muted);
+}
+
+.timeline {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--s-4);
+}
+
+.timelineHeading {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-fg-muted);
+  margin-bottom: var(--s-3);
 }
 
 .list {
@@ -24,11 +147,20 @@
 .item {
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .item:last-child {
   border-bottom: none;
+}
+
+.item.active .link {
+  color: var(--color-link);
+  background: var(--color-bg-warm);
+}
+
+.item.active .year {
+  color: var(--color-link);
 }
 
 .link {
@@ -39,12 +171,13 @@
   color: var(--color-fg-muted);
   text-decoration: none;
   border-bottom: none;
+  border-radius: var(--radius);
   transition: color 0.12s ease, background 0.12s ease;
 }
 
 .link:hover {
   color: var(--color-link);
-  background: var(--color-bg-subtle, transparent);
+  background: var(--color-bg-warm);
 }
 
 .year {
@@ -64,4 +197,22 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@media (max-width: 64rem) {
+  .rail {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+
+  .visualCard {
+    flex: 1 1 18rem;
+    max-width: 24rem;
+  }
+
+  .timeline {
+    flex: 1 1 14rem;
+  }
 }

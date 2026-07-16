@@ -17,10 +17,13 @@ export function YearSection({ block }: YearSectionProps) {
       className={styles.year}
       id={`y-${slugify(block.year)}`}
     >
-      {block.year && (
-        <span className={styles.yearLabel}>{block.year}</span>
+      {block.year && block.title && (
+        <h2 className={styles.heading}>
+          <span className={styles.yearLabel}>{block.year}:</span>
+          <span className={styles.titleText}>{block.title}</span>
+        </h2>
       )}
-      {block.title && <h2 className={styles.heading}>{block.title}</h2>}
+      {!block.year && block.title && <h2 className={styles.heading}>{block.title}</h2>}
 
       {block.paragraphs.map((p, i) => {
         if (typeof p === "string") {

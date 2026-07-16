@@ -109,18 +109,7 @@ export function PlanChooser({ choices }: PlanChooserProps) {
         </svg>
       </div>
 
-      {/* Below the chooser: italic quote attribution and link to Plan A content */}
-      <p
-        style={{
-          textAlign: "center",
-          fontStyle: "italic",
-          fontFamily: "var(--font-serif)",
-          color: "var(--color-fg-muted)",
-          margin: "0 0 0.5rem",
-        }}
-      >
-        “Trust, but verify” — Ronald Reagan
-      </p>
+      <p className={styles.quote}>“Trust, but verify” — Ronald Reagan</p>
     </section>
   );
 }

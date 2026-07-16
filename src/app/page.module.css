@@ -1,25 +1,26 @@
 /* Main page layout shell */
 
 .page {
-  max-width: var(--measure-wide);
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 0 var(--s-6) var(--s-12);
+  padding: 0 var(--s-6) var(--s-24);
 }
 
 .intro {
-  margin: var(--s-4) 0 var(--s-8);
+  margin: var(--s-8) 0 var(--s-16);
+  max-width: var(--measure);
 }
 
 /* The actual story column + sticky right rail */
 .story {
   display: grid;
-  grid-template-columns: 1fr 22rem;
-  gap: var(--s-12);
+  grid-template-columns: minmax(0, 46rem) 1fr;
+  gap: var(--s-16);
   align-items: start;
   margin-top: var(--s-12);
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 64rem) {
   .story {
     grid-template-columns: 1fr;
   }
@@ -27,23 +28,25 @@
 
 .storyMain {
   min-width: 0;
-  max-width: 40rem;
+  max-width: 46rem;
 }
 
 .rail {
   position: sticky;
-  top: var(--s-6);
+  top: var(--s-8);
   display: flex;
   flex-direction: column;
-  gap: var(--s-6);
+  gap: var(--s-8);
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
+  padding-top: var(--s-2);
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 64rem) {
   .rail {
     position: static;
-    margin-top: var(--s-8);
+    margin-top: var(--s-16);
+    order: -1;
   }
 }
 
