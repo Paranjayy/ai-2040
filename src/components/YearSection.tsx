@@ -19,7 +19,7 @@ export function YearSection({ block }: YearSectionProps) {
     >
       {block.year && block.title && (
         <h2 className={styles.heading}>
-          <span className={styles.yearLabel}>{block.year}:</span>
+          <span className={styles.yearLabel}>{block.year}:</span>{" "}
           <span className={styles.titleText}>{block.title}</span>
         </h2>
       )}
