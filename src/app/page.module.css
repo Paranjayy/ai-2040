@@ -1,0 +1,66 @@
+.shell {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--s-4);
+}
+
+.intro {
+  padding: var(--s-8) 0 var(--s-6);
+}
+
+.lede {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--s-6);
+}
+
+.lede p {
+  margin: var(--s-4) 0;
+}
+
+.meta {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--color-fg-muted);
+  margin: var(--s-3) 0;
+}
+
+.choicesHost {
+  margin: var(--s-8) 0;
+}
+
+.yearHost {
+  /* year section styles live in YearSection.module.css */
+}
+
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) 0;
+  justify-content: space-between;
+  align-items: stretch;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--color-fg-muted);
+  margin: var(--s-8) 0 var(--s-4);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--s-2) 0;
+}
+
+.timeline a {
+  color: var(--color-fg-muted);
+  border-bottom: none;
+  padding: var(--s-1) var(--s-2);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.timeline a:hover {
+  color: var(--color-link);
+}
+
+.timeline .now {
+  color: var(--color-link);
+  font-weight: 600;
+}

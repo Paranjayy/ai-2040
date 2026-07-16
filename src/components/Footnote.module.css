@@ -1,0 +1,75 @@
+.footnote {
+  display: inline;
+  position: relative;
+}
+
+.marker {
+  font-size: 0.7em;
+  line-height: 1;
+  vertical-align: super;
+  color: var(--color-link);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: none;
+  padding: 0 1px;
+  font-family: var(--font-sans);
+  font-feature-settings: "sups";
+}
+
+.marker:hover {
+  color: var(--color-link-hover);
+}
+
+.popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 0.75rem 1rem;
+  width: max-content;
+  max-width: 24rem;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  font-family: var(--font-serif);
+  text-align: left;
+  font-weight: 400;
+  font-feature-settings: normal;
+  vertical-align: baseline;
+}
+
+.popover::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--color-bg);
+}
+
+.popover::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--color-border);
+  z-index: -1;
+}
+
+.idx {
+  color: var(--color-link);
+  font-weight: 600;
+  margin-right: 0.4em;
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  vertical-align: baseline;
+}
